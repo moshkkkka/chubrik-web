@@ -1,5 +1,5 @@
 const companions = [
-  { id: 'yoko', name: 'Йоко', scene: '#e5d9fa' },
+  { id: 'yoko', name: 'Йоко', scene: '#aeb0b6' },
   { id: 'kitty', name: 'Hello Kitty', color: '#ff7da8', scene: '#f6d7ef' },
   { id: 'kuromi', name: 'Куроми', color: '#b597e8', scene: '#e4d7fb' },
   { id: 'keroppi', name: 'Кероппи', color: '#9cd161', scene: '#e0edc0' },
@@ -148,6 +148,7 @@ function choose(companion) {
   draw(badge, companion);
   name.textContent = companion.name;
   scene.style.setProperty('--scene', companion.scene);
+  scene.dataset.companion = companion.id;
   for (const button of choices.children) {
     button.setAttribute('aria-pressed', String(button.dataset.id === companion.id));
   }
