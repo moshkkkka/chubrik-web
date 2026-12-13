@@ -7,7 +7,7 @@ const companions = [
   { id: 'cinnamoroll', name: 'Синнаморолл', color: '#70c2f7', scene: '#d3ebff' }
 ];
 const yokoArt = new Image();
-yokoArt.src = 'yoko.png';
+yokoArt.src = 'yoko.png?v=1.2.1';
 
 function draw(canvas, { id, color }) {
   const ctx = canvas.getContext('2d');
