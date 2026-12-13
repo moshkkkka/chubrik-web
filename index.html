@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Выбери персонажа для Dynamic Island и скачай тестовую сборку «Чубрика» для iPhone.">
+  <title>Чубрик — персонажи для Dynamic Island</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <header class="bar wrap">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">✦</span> Чубрик</a>
+    <nav aria-label="Навигация"><a href="#characters">Персонажи</a><a href="#install">Установка</a></nav>
+  </header>
+  <main id="home">
+    <section class="hero wrap" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">ДЛЯ IPHONE С DYNAMIC ISLAND</p>
+        <h1 id="title">Твой чубрик<br> <em>у камеры.</em></h1>
+        <p class="lead">Кошечка, лягушонок или кто-то с длинными ушами. Выбери, кто выглянет из Dynamic Island.</p>
+        <a class="button" href="#install">Скачать для iPhone</a>
+        <small>Тестовая сборка · установка через Windows</small>
+      </div>
+      <div class="stage" id="characters">
+        <div class="stage-head"><span>Пример на iPhone</span><strong id="companion-name" aria-live="polite">Hello Kitty</strong></div>
+        <div class="scene">
+          <div class="glow"></div>
+          <span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✧</span>
+          <div class="phone" aria-hidden="true"><div class="island" data-side="right"><canvas id="island-face" width="70" height="70"></canvas></div></div>
+          <canvas id="portrait" width="300" height="300" aria-hidden="true"></canvas>
+        </div>
+        <div class="choices" id="choices" aria-label="Выбор персонажа"></div>
+        <div class="side" aria-label="Сторона от камеры">
+          <button type="button" data-side="left" aria-pressed="false">Слева</button>
+          <button type="button" data-side="right" aria-pressed="true">Справа</button>
+        </div>
+      </div>
+    </section>
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap install-inner">
+        <div>
+          <p class="eyebrow">ВЕРСИЯ 1.0</p>
+          <h2 id="install-title">Установить<br>«Чубрика»</h2>
+          <p>Открой эту страницу на компьютере с Windows и скачай пакет приложения. Для установки понадобится Sideloadly и подключённый iPhone.</p>
+          <a class="button" href="downloads/Chubrik-1.0.ipa" download>Скачать файл .ipa</a>
+        </div>
+        <ol class="steps">
+          <li><div><h3>Открой файл в Sideloadly</h3><p>Если программы ещё нет, скачай её с <a href="https://sideloadly.io/">официального сайта</a>.</p></div></li>
+          <li><div><h3>Подключи iPhone и нажми Start</h3><p>Войди в аккаунт Apple в Sideloadly. Оставь параметр Remove App Extensions выключенным, чтобы сохранился Dynamic Island.</p></div></li>
+          <li><div><h3>Посади персонажа у камеры</h3><p>Если iOS попросит, подтверди доверие к подписи и включи режим разработчика. Затем открой «Чубрика» и нажми «Посадить у камеры».</p></div></li>
+        </ol>
+      </div>
+      <p class="wrap note">При бесплатной подписи пакет можно использовать повторно для обновления установки каждые 7 дней. <a href="https://developer.apple.com/help/account/basics/about-your-developer-account/">Условия Apple</a></p>
+    </section>
+    <section class="wrap next" aria-labelledby="next-title">
+      <div><p class="eyebrow">ИДЕИ НА БУДУЩЕЕ</p><h2 id="next-title">Что добавить дальше</h2></div>
+      <p>Новые персонажи, сменные бантики и сезонные наборы. Для экрана блокировки можно сделать обои и виджеты в том же стиле. Когда появятся новые сборки, их можно будет скачать здесь.</p>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#home"><span class="mark" aria-hidden="true">✦</span> Чубрик</a><span>Личный тестовый проект</span></footer>
+</body>
+</html>
