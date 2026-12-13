@@ -1,14 +1,23 @@
 const companions = [
+  { id: 'yoko', name: 'Йоко', scene: '#e5d9fa' },
   { id: 'kitty', name: 'Hello Kitty', color: '#ff7da8', scene: '#f6d7ef' },
   { id: 'kuromi', name: 'Куроми', color: '#b597e8', scene: '#e4d7fb' },
   { id: 'keroppi', name: 'Кероппи', color: '#9cd161', scene: '#e0edc0' },
   { id: 'chick', name: 'Цыплёнок', color: '#ffca54', scene: '#ffedb5' },
   { id: 'cinnamoroll', name: 'Синнаморолл', color: '#70c2f7', scene: '#d3ebff' }
 ];
+const yokoArt = new Image();
+yokoArt.src = 'yoko.png';
 
 function draw(canvas, { id, color }) {
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (id === 'yoko') {
+    if (yokoArt.complete && yokoArt.naturalWidth) {
+      ctx.drawImage(yokoArt, 0, 0, canvas.width, canvas.height);
+    }
+    return;
+  }
   ctx.save();
   ctx.scale(canvas.width / 100, canvas.height / 100);
   const ink = '#452e45', cream = '#fffaf0', blush = '#ffa1bf';
@@ -113,6 +122,7 @@ const badge = document.querySelector('#island-face');
 const name = document.querySelector('#companion-name');
 const scene = document.querySelector('.scene');
 const island = document.querySelector('.island');
+let selected = companions[0];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let portraitMotion;
 
@@ -133,6 +143,7 @@ function play() {
 document.querySelector('.portrait-button').addEventListener('click', play);
 
 function choose(companion) {
+  selected = companion;
   draw(portrait, companion);
   draw(badge, companion);
   name.textContent = companion.name;
@@ -169,3 +180,7 @@ for (const button of sideButtons) {
 }
 
 choose(companions[0]);
+yokoArt.addEventListener('load', () => {
+  draw(choices.querySelector('[data-id="yoko"] canvas'), companions[0]);
+  if (selected.id === 'yoko') choose(selected);
+});
