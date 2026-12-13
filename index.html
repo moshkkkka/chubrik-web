@@ -28,28 +28,40 @@
           <div class="glow"></div>
           <span class="spark one" aria-hidden="true">✦</span><span class="spark two" aria-hidden="true">✧</span>
           <div class="phone" aria-hidden="true"><div class="island" data-side="right"><canvas id="island-face" width="70" height="70"></canvas></div></div>
-          <canvas id="portrait" width="300" height="300" aria-hidden="true"></canvas>
+          <button type="button" class="portrait-button" aria-label="Подвигать персонажа" title="Нажми на чубрика">
+            <canvas id="portrait" width="300" height="300" aria-hidden="true"></canvas>
+          </button>
         </div>
         <div class="choices" id="choices" aria-label="Выбор персонажа"></div>
         <div class="side" aria-label="Сторона от камеры">
           <button type="button" data-side="left" aria-pressed="false">Слева</button>
           <button type="button" data-side="right" aria-pressed="true">Справа</button>
         </div>
+        <p class="play-hint">Нажми на чубрика, чтобы он подпрыгнул</p>
       </div>
     </section>
     <section class="install" id="install" aria-labelledby="install-title">
       <div class="wrap install-inner">
         <div>
-          <p class="eyebrow">ВЕРСИЯ 1.0</p>
+          <p class="eyebrow">ВЕРСИЯ 1.1</p>
           <h2 id="install-title">Установить<br>«Чубрика»</h2>
           <p>Открой эту страницу на компьютере с Windows и скачай пакет приложения. Для установки понадобится Sideloadly и подключённый iPhone.</p>
-          <a class="button" href="downloads/Chubrik-1.0.ipa" download>Скачать файл .ipa</a>
+          <a class="button" href="downloads/Chubrik-1.1.ipa" download>Скачать файл .ipa</a>
         </div>
         <ol class="steps">
-          <li><div><h3>Открой файл в Sideloadly</h3><p>Если программы ещё нет, скачай её с <a href="https://sideloadly.io/">официального сайта</a>.</p></div></li>
-          <li><div><h3>Подключи iPhone и нажми Start</h3><p>Войди в аккаунт Apple в Sideloadly. Оставь параметр Remove App Extensions выключенным, чтобы сохранился Dynamic Island.</p></div></li>
-          <li><div><h3>Посади персонажа у камеры</h3><p>Если iOS попросит, подтверди доверие к подписи и включи режим разработчика. Затем открой «Чубрика» и нажми «Посадить у камеры».</p></div></li>
+          <li><div><h3>Скачай приложение на компьютер</h3><p>Нажми «Скачать файл .ipa» на этой странице. Файл появится в папке «Загрузки». Оставь его как есть, он уже готов к установке.</p></div></li>
+          <li><div><h3>Установи Sideloadly на Windows</h3><p>На сайте Sideloadly нажми Windows. По ссылкам в том же окне скачай и установи версии iTunes и iCloud для Windows, которые указаны установщиком. Затем открой Sideloadly. <a href="https://sideloadly.io/">Официальный сайт Sideloadly</a></p></div></li>
+          <li><div><h3>Подключи iPhone кабелем</h3><p>Разблокируй телефон. Если он спросит «Доверять этому компьютеру?», нажми «Доверять» и введи код разблокировки. В Sideloadly должно появиться имя телефона в поле iDevice.</p></div></li>
+          <li><div><h3>Открой файл и нажми Start</h3><p>Перетащи скачанный файл .ipa в окно Sideloadly. В поле Apple ID введи почту аккаунта Apple. На iPhone её можно найти в «Настройки → твоё имя → Вход и безопасность». Нажми Start и подтверди вход, если появится запрос. В Advanced Options оставь Remove App Extensions выключенной, чтобы работал Dynamic Island.</p></div></li>
+          <li><div><h3>Разреши первый запуск на iPhone</h3><p>Если появится «Недоверенный разработчик», открой «Настройки → Основные → VPN и управление устройством». Выбери запись со своим Apple ID и нажми «Доверять». Если iPhone просит режим разработчика, включи его в «Настройки → Конфиденциальность и безопасность → Режим разработчика». Перезагрузи iPhone и подтверди включение.</p></div></li>
+          <li><div><h3>Посади персонажа у камеры</h3><p>Открой «Чубрика», выбери персонажа и сторону. Нажми «Посадить у камеры», затем смахни вверх на экран «Домой».</p></div></li>
         </ol>
+      </div>
+      <div class="wrap help">
+        <h3>Если что-то пошло не так</h3>
+        <details><summary>Sideloadly пишет «No devices detected»</summary><p>Разблокируй iPhone, переподключи кабель и проверь, видит ли телефон iTunes. Если iTunes тоже его не видит, попробуй кабель с передачей данных или другой USB-порт. <a href="https://support.apple.com/ru-ru/108643">Справка Apple</a></p></details>
+        <details><summary>Приложение работало и перестало открываться</summary><p>Бесплатная подпись действует до 7 дней. Подключи iPhone и снова нажми Start в Sideloadly с тем же аккаунтом Apple и сохранённым файлом .ipa.</p></details>
+        <details><summary>Приложение открывается, а персонажа у камеры нет</summary><p>После «Посадить у камеры» выйди на экран «Домой». Если рядом уже работает таймер, заверши его и проверь снова. При установке оставь Remove App Extensions выключенной.</p></details>
       </div>
       <p class="wrap note">При бесплатной подписи пакет можно использовать повторно для обновления установки каждые 7 дней. <a href="https://developer.apple.com/help/account/basics/about-your-developer-account/">Условия Apple</a></p>
     </section>

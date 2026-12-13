@@ -11,7 +11,7 @@ function draw(canvas, { id, color }) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.save();
   ctx.scale(canvas.width / 100, canvas.height / 100);
-  const ink = '#301e39', cream = '#fffaf0', blush = '#ffa1bf';
+  const ink = '#452e45', cream = '#fffaf0', blush = '#ffa1bf';
   ctx.lineWidth = 2.8;
   ctx.lineJoin = ctx.lineCap = 'round';
   ctx.strokeStyle = ink;
@@ -37,27 +37,44 @@ function draw(canvas, { id, color }) {
 
   switch (id) {
     case 'kitty':
-      path([[18, 49], [18, 17], [43, 32]], cream);
-      path([[57, 32], [83, 16], [83, 54]], cream);
-      oval(13, 30, 75, 58, cream, true);
-      oval(28, 57, 8, 12, ink); oval(64, 57, 8, 12, ink);
-      oval(44, 66, 12, 8, '#ffd34f', true);
-      path([[7, 58], [20, 62]]); path([[8, 74], [21, 72]]);
-      path([[81, 62], [94, 58]]); path([[80, 72], [93, 75]]);
-      oval(59, 21, 21, 22, color, true); oval(78, 20, 17, 22, color, true);
-      oval(73, 26, 12, 12, color, true);
+      ctx.beginPath();
+      ctx.moveTo(16, 48);
+      ctx.quadraticCurveTo(10, 17, 18, 23);
+      ctx.quadraticCurveTo(24, 20, 37, 32);
+      ctx.quadraticCurveTo(50, 27, 63, 32);
+      ctx.quadraticCurveTo(76, 20, 82, 23);
+      ctx.quadraticCurveTo(90, 17, 84, 48);
+      ctx.bezierCurveTo(103, 76, 76, 87, 50, 87);
+      ctx.bezierCurveTo(24, 87, -3, 76, 16, 48);
+      ctx.closePath();
+      ctx.fillStyle = cream;
+      ctx.fill();
+      ctx.stroke();
+      oval(29, 57, 7, 10, ink); oval(64, 57, 7, 10, ink);
+      oval(45, 65, 10, 7, '#ffd34f', true);
+      oval(22, 68, 11, 6, '#ffc5d6'); oval(67, 68, 11, 6, '#ffc5d6');
+      ctx.lineWidth = 2.3;
+      path([[7, 61], [17, 63]]); path([[8, 73], [18, 71]]);
+      path([[83, 63], [93, 61]]); path([[82, 71], [92, 73]]);
+      ctx.lineWidth = 2.8;
+      oval(58, 24, 19, 17, color, true); oval(74, 24, 19, 17, color, true);
+      oval(70, 27, 11, 11, color, true);
       break;
     case 'kuromi': {
       const hood = '#433057';
-      path([[20, 52], [8, 14], [43, 33]], hood);
-      path([[57, 33], [92, 14], [80, 52]], hood);
+      ctx.strokeStyle = hood;
+      ctx.lineWidth = 20;
+      path([[26, 42], [15, 17]]); path([[74, 42], [85, 17]]);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.8;
       oval(8, 31, 84, 57, hood, true);
       oval(2, 8, 12, 12, color, true); oval(86, 8, 12, 12, color, true);
       oval(20, 48, 60, 33, cream, true);
       oval(43, 35, 14, 14, blush); oval(46, 44, 8, 7, blush);
       oval(46, 39, 3, 4, ink); oval(51, 39, 3, 4, ink);
-      path([[32, 60], [40, 64]]); path([[60, 64], [68, 60]]);
-      oval(47, 69, 6, 4, blush);
+      oval(33, 57, 7, 9, ink); oval(60, 57, 7, 9, ink);
+      oval(29, 68, 10, 5, '#ffc5d6'); oval(61, 68, 10, 5, '#ffc5d6');
+      path([[46, 67], [50, 70], [54, 67]]);
       break;
     }
     case 'keroppi':
@@ -68,11 +85,12 @@ function draw(canvas, { id, color }) {
       path([[42, 65], [50, 74], [58, 65]]);
       break;
     case 'chick':
-      oval(11, 24, 78, 62, color, true);
-      path([[43, 28], [43, 16], [51, 24], [58, 15], [60, 27]]);
-      oval(28, 48, 8, 12, ink); oval(64, 48, 8, 12, ink);
-      oval(21, 62, 12, 8, blush); oval(67, 62, 12, 8, blush);
-      oval(41, 58, 18, 12, '#ff962e', true);
+      oval(40, 13, 13, 26, color, true); oval(50, 16, 13, 23, color, true);
+      oval(14, 26, 72, 63, color, true);
+      oval(31, 51, 8, 10, ink); oval(61, 51, 8, 10, ink);
+      oval(34, 52, 2.8, 3.5, '#fff'); oval(64, 52, 2.8, 3.5, '#fff');
+      oval(23, 63, 12, 7, blush); oval(65, 63, 12, 7, blush);
+      oval(44, 59, 12, 8, '#ff962e', true);
       break;
     case 'cinnamoroll': {
       const blue = '#2d6baa';
@@ -95,6 +113,24 @@ const badge = document.querySelector('#island-face');
 const name = document.querySelector('#companion-name');
 const scene = document.querySelector('.scene');
 const island = document.querySelector('.island');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let portraitMotion;
+
+function play() {
+  portraitMotion?.cancel();
+  const frames = reduceMotion.matches
+    ? [{ opacity: 1 }, { opacity: 0.65 }, { opacity: 1 }]
+    : [
+        { transform: 'translateY(0) rotate(0) scale(1)' },
+        { transform: 'translateY(4px) rotate(0) scale(1.05, .94)', offset: 0.18 },
+        { transform: 'translateY(-13px) rotate(-8deg) scale(1)', offset: 0.46 },
+        { transform: 'translateY(0) rotate(5deg) scale(1)', offset: 0.76 },
+        { transform: 'translateY(0) rotate(0) scale(1)' }
+      ];
+  portraitMotion = portrait.animate(frames, { duration: 540, easing: 'ease-in-out' });
+}
+
+document.querySelector('.portrait-button').addEventListener('click', play);
 
 function choose(companion) {
   draw(portrait, companion);
@@ -117,7 +153,10 @@ for (const companion of companions) {
   icon.setAttribute('aria-hidden', 'true');
   draw(icon, companion);
   button.append(icon);
-  button.addEventListener('click', () => choose(companion));
+  button.addEventListener('click', () => {
+    choose(companion);
+    play();
+  });
   choices.append(button);
 }
 
