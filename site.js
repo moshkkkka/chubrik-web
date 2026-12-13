@@ -39,11 +39,11 @@ function draw(canvas, { id, color }) {
     case 'kitty':
       ctx.beginPath();
       ctx.moveTo(16, 48);
-      ctx.quadraticCurveTo(10, 17, 18, 23);
-      ctx.quadraticCurveTo(24, 20, 37, 32);
-      ctx.quadraticCurveTo(50, 27, 63, 32);
-      ctx.quadraticCurveTo(76, 20, 82, 23);
-      ctx.quadraticCurveTo(90, 17, 84, 48);
+      ctx.bezierCurveTo(12, 38, 13, 24, 19, 22);
+      ctx.bezierCurveTo(24, 20, 31, 25, 38, 32);
+      ctx.quadraticCurveTo(50, 29, 62, 32);
+      ctx.bezierCurveTo(69, 25, 76, 20, 81, 22);
+      ctx.bezierCurveTo(87, 24, 88, 38, 84, 48);
       ctx.bezierCurveTo(103, 76, 76, 87, 50, 87);
       ctx.bezierCurveTo(24, 87, -3, 76, 16, 48);
       ctx.closePath();
@@ -57,8 +57,8 @@ function draw(canvas, { id, color }) {
       path([[7, 61], [17, 63]]); path([[8, 73], [18, 71]]);
       path([[83, 63], [93, 61]]); path([[82, 71], [92, 73]]);
       ctx.lineWidth = 2.8;
-      oval(58, 24, 19, 17, color, true); oval(74, 24, 19, 17, color, true);
-      oval(70, 27, 11, 11, color, true);
+      oval(55, 17, 21, 22, color, true); oval(74, 17, 21, 22, color, true);
+      oval(69, 22, 12, 12, color, true);
       break;
     case 'kuromi': {
       const hood = '#433057';
